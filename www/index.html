@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><title>UK Fuel Prices — Daily Brief</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1012;--panel:#11191c;--panel2:#151f22;--line:#263337;--muted:#8fa1a3;--text:#eff5f2;--lime:#c6f36a;--cyan:#66d9c5;--orange:#ffb36a;--red:#ff7e74;--blue:#8ab7ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -20%,#23332b 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1360px;margin:auto;padding:46px 34px 72px}.eyebrow{color:var(--lime);font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px}.top h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.055em;line-height:1.05;margin:9px 0 0}.sub{color:var(--muted);margin:10px 0 0}.stamp{color:var(--muted);font-size:12px;text-align:right}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.card,.panel{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.025),transparent 55%),var(--panel);border-radius:16px}.card{padding:19px 20px;min-height:137px}.label{font-size:12px;color:var(--muted);font-weight:600}.value{font-size:32px;letter-spacing:-.045em;font-weight:720;margin:9px 0 2px;font-variant-numeric:tabular-nums}.unit{font-size:14px;color:#b1c0bd;letter-spacing:0}.detail{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.change{font-size:12px;font-variant-numeric:tabular-nums}.up{color:var(--red)}.down{color:var(--cyan)}.flat{color:var(--muted)}.panel{padding:22px;margin-top:15px}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:14px}.panel h2{font-size:17px;margin:0;letter-spacing:-.02em}.hint{font-size:12px;color:var(--muted);margin-top:4px}.legend{display:flex;flex-wrap:wrap;gap:12px 18px;color:#bfccca;font-size:12px}.legend span{display:inline-flex;align-items:center;gap:7px}.digest-body{white-space:pre-wrap;font-size:15px;line-height:1.65;color:#d7e2df;max-width:72ch}.swatch{height:3px;width:16px;border-radius:2px;background:var(--c)}.chart-wrap{height:370px;position:relative}.chart-wrap svg{width:100%;height:100%;overflow:visible}.gridline{stroke:#273438;stroke-width:1}.axis{fill:#829396;font-size:11px}.series{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.dot{stroke:var(--panel);stroke-width:2}.hoverline{stroke:#879a98;stroke-dasharray:4 5;opacity:.65}.tooltip{position:absolute;display:none;z-index:2;pointer-events:none;background:#202b2d;border:1px solid #405255;border-radius:9px;padding:10px 12px;min-width:170px;box-shadow:0 10px 30px #0008;font-size:12px}.tipdate{font-weight:700;margin-bottom:6px}.tiprow{display:flex;justify-content:space-between;gap:18px;color:#c0cecb}.tiprow b{color:var(--text);font-variant-numeric:tabular-nums}.table-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.table-scroll{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:900px;font-variant-numeric:tabular-nums;font-size:13px}thead{position:sticky;top:0;background:#182225;z-index:1}th{text-align:left;color:#9eafad;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}th,td{padding:11px 13px;border-bottom:1px solid #233034}td{color:#dce6e2}tbody tr:hover{background:#172124}td.num{text-align:right}.empty{color:var(--muted);padding:40px;text-align:center}.source{color:var(--muted);font-size:11px;margin-top:12px}.status{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}.status:before{content:"";height:7px;width:7px;border-radius:50%;background:var(--lime)}@media(max-width:850px){main{padding:30px 20px 48px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:18px}.chart-wrap{height:320px}}@media(max-width:520px){main{padding:24px 14px 36px}.top{align-items:flex-start;flex-direction:column}.stamp{text-align:left}.cards{gap:9px}.card{padding:15px;min-height:125px}.value{font-size:27px}.panel-head{flex-direction:column}.chart-wrap{height:290px}}
+</style></head><body><main>
+<header class="top"><div><div class="eyebrow">UK fuel market · Daily brief</div><h1>At the pumps</h1><p class="sub">Fuel prices and crude benchmarks, day by day.</p></div><div class="stamp"><div id="period">Loading data…</div><div class="status" id="status">Connecting to local data</div></div></header>
+<section class="cards" id="cards"></section>
+<section class="panel" id="digestPanel"><div class="panel-head"><div><h2>Today's summary</h2><div class="hint">Written by a local AI model (Ollama) from the daily data</div></div><div class="legend" id="digestMeta"></div></div><div id="digest" class="digest-body">/*__FUEL_DIGEST_START__*/In Maidenhead today, petrol averaged 146.9p per litre, unchanged, with the cheapest at Asda Braywick Express Petrol at 144.9p. Diesel averaged 180.6p per litre, down 0.4p. Brent crude fell by $2.2 to $88.96 per barrel. No rush to fill up just yet — Asda Braywick Express Petrol remains the cheapest option locally.
+
+— generated by ollama · 2026-12-31 · 09:20 UTC/*__FUEL_DIGEST_END__*/</div></section>
+<section class="panel"><div class="panel-head"><div><h2>Prices over time</h2><div class="hint">Fuel prices in pence per litre · Crude in USD per barrel</div></div><div class="legend"><span><i class="swatch" style="--c:#c6f36a"></i>Petrol avg</span><span><i class="swatch" style="--c:#66d9c5"></i>Petrol cheapest</span><span><i class="swatch" style="--c:#ffb36a"></i>Diesel avg</span><span><i class="swatch" style="--c:#8ab7ff"></i>Brent</span><span><i class="swatch" style="--c:#c18aff"></i>WTI</span></div></div><div class="chart-wrap" id="chartWrap"><div class="tooltip" id="tooltip"></div><svg id="chart" role="img" aria-label="Fuel and crude prices over time"></svg></div></section>
+<section class="panel"><div class="table-head"><div><h2>Daily records</h2><div class="hint" id="rowCount"></div></div></div><div id="table"></div><div class="source">Prices from the local daily dataset. Missing values are shown as —.</div></section></main>
+<script>
+const EMBEDDED=/*__FUEL_DATA_START__*/
+[
+ {
+  "date": "2026-12-04",
+  "fetched_at": "2026-12-04T22:01:54Z",
+  "petrol_avg_p": 150.3,
+  "diesel_avg_p": 187.0,
+  "petrol_cheapest_p": 147.9,
+  "petrol_cheapest_forecourt": "MFG Forlease Road",
+  "diesel_cheapest_p": 184.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 91.43,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 84.36
+ },
+ {
+  "date": "2026-12-05",
+  "fetched_at": "2026-12-05T10:47:44Z",
+  "petrol_avg_p": 149.3,
+  "diesel_avg_p": 186.5,
+  "petrol_cheapest_p": 147.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 184.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 90.86,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 84.36
+ },
+ {
+  "date": "2026-12-06",
+  "fetched_at": "2026-12-06T23:18:38Z",
+  "petrol_avg_p": 149.3,
+  "diesel_avg_p": 186.3,
+  "petrol_cheapest_p": 147.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 183.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 91.42,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 83.07
+ },
+ {
+  "date": "2026-12-07",
+  "fetched_at": "2026-12-07T05:01:00Z",
+  "petrol_avg_p": 149.3,
+  "diesel_avg_p": 186.3,
+  "petrol_cheapest_p": 147.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 183.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 93.02,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 83.15
+ },
+ {
+  "date": "2026-12-08",
+  "fetched_at": "2026-12-08T05:00:15Z",
+  "petrol_avg_p": 149.3,
+  "diesel_avg_p": 186.2,
+  "petrol_cheapest_p": 147.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 183.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 89.58,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 81.59
+ },
+ {
+  "date": "2026-12-09",
+  "fetched_at": "2026-12-09T05:00:16Z",
+  "petrol_avg_p": 148.9,
+  "diesel_avg_p": 185.5,
+  "petrol_cheapest_p": 147.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 182.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 90.9,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 82.29
+ },
+ {
+  "date": "2026-12-10",
+  "fetched_at": "2026-12-10T05:00:54Z",
+  "petrol_avg_p": 148.8,
+  "diesel_avg_p": 184.9,
+  "petrol_cheapest_p": 147.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 182.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 89.95,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 82.01
+ },
+ {
+  "date": "2026-12-11",
+  "fetched_at": "2026-12-11T05:00:05Z",
+  "petrol_avg_p": 148.5,
+  "diesel_avg_p": 184.5,
+  "petrol_cheapest_p": 146.9,
+  "petrol_cheapest_forecourt": "MFG Forlease Road",
+  "diesel_cheapest_p": 181.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 88.04,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 81.91
+ },
+ {
+  "date": "2026-12-12",
+  "fetched_at": "2026-12-12T05:00:05Z",
+  "petrol_avg_p": 147.9,
+  "diesel_avg_p": 184.0,
+  "petrol_cheapest_p": 146.9,
+  "petrol_cheapest_forecourt": "Asda Maidenhead Express Petrol",
+  "diesel_cheapest_p": 181.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 84.51,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 81.91
+ },
+ {
+  "date": "2026-12-13",
+  "fetched_at": "2026-12-13T05:00:05Z",
+  "petrol_avg_p": 147.3,
+  "diesel_avg_p": 183.5,
+  "petrol_cheapest_p": 146.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 181.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 84.51,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 81.91
+ },
+ {
+  "date": "2026-12-14",
+  "fetched_at": "2026-12-14T05:00:05Z",
+  "petrol_avg_p": 147.2,
+  "diesel_avg_p": 182.6,
+  "petrol_cheapest_p": 145.9,
+  "petrol_cheapest_forecourt": "MFG Forlease Road",
+  "diesel_cheapest_p": 179.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 85.71,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 76.55
+ },
+ {
+  "date": "2026-12-15",
+  "fetched_at": "2026-12-15T05:00:14Z",
+  "petrol_avg_p": 147.2,
+  "diesel_avg_p": 182.5,
+  "petrol_cheapest_p": 145.9,
+  "petrol_cheapest_forecourt": "MFG Forlease Road",
+  "diesel_cheapest_p": 179.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 84.96,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 76.88
+ },
+ {
+  "date": "2026-12-16",
+  "fetched_at": "2026-12-16T05:00:14Z",
+  "petrol_avg_p": 146.6,
+  "diesel_avg_p": 181.6,
+  "petrol_cheapest_p": 145.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 179.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 83.86,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 75.69
+ },
+ {
+  "date": "2026-12-17",
+  "fetched_at": "2026-12-17T05:00:13Z",
+  "petrol_avg_p": 146.3,
+  "diesel_avg_p": 181.5,
+  "petrol_cheapest_p": 144.9,
+  "petrol_cheapest_forecourt": "MFG Forlease Road",
+  "diesel_cheapest_p": 178.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 87.97,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 77.94
+ },
+ {
+  "date": "2026-12-18",
+  "fetched_at": "2026-12-18T05:00:13Z",
+  "petrol_avg_p": 146.0,
+  "diesel_avg_p": 180.6,
+  "petrol_cheapest_p": 144.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 178.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 89.3,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 80.91
+ },
+ {
+  "date": "2026-12-19",
+  "fetched_at": "2026-12-19T05:00:13Z",
+  "petrol_avg_p": 146.0,
+  "diesel_avg_p": 180.6,
+  "petrol_cheapest_p": 144.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 178.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 90.6,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 80.91
+ },
+ {
+  "date": "2026-12-20",
+  "fetched_at": "2026-12-20T05:00:52Z",
+  "petrol_avg_p": 146.0,
+  "diesel_avg_p": 180.3,
+  "petrol_cheapest_p": 144.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 178.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 90.6,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 80.91
+ },
+ {
+  "date": "2026-12-21",
+  "fetched_at": "2026-12-21T05:00:39Z",
+  "petrol_avg_p": 145.9,
+  "diesel_avg_p": 180.0,
+  "petrol_cheapest_p": 144.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 177.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 90.69,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 80.69
+ },
+ {
+  "date": "2026-12-22",
+  "fetched_at": "2026-12-22T05:00:39Z",
+  "petrol_avg_p": 145.9,
+  "diesel_avg_p": 180.0,
+  "petrol_cheapest_p": 144.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 177.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 90.43,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 81.67
+ },
+ {
+  "date": "2026-12-23",
+  "fetched_at": "2026-12-23T05:00:38Z",
+  "petrol_avg_p": 145.9,
+  "diesel_avg_p": 179.9,
+  "petrol_cheapest_p": 144.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 177.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 93.06,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 84.34
+ },
+ {
+  "date": "2026-12-24",
+  "fetched_at": "2026-12-24T05:00:38Z",
+  "petrol_avg_p": 145.9,
+  "diesel_avg_p": 180.0,
+  "petrol_cheapest_p": 144.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 177.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 89.92,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 81.29
+ },
+ {
+  "date": "2026-12-25",
+  "fetched_at": "2026-12-25T05:00:48Z",
+  "petrol_avg_p": 146.9,
+  "diesel_avg_p": 181.2,
+  "petrol_cheapest_p": 144.9,
+  "petrol_cheapest_forecourt": "MFG Forlease Road",
+  "diesel_cheapest_p": 177.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 90.59,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 80.63
+ },
+ {
+  "date": "2026-12-26",
+  "fetched_at": "2026-12-26T05:00:48Z",
+  "petrol_avg_p": 146.9,
+  "diesel_avg_p": 181.2,
+  "petrol_cheapest_p": 144.9,
+  "petrol_cheapest_forecourt": "MFG Forlease Road",
+  "diesel_cheapest_p": 177.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 90.59,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 81.29
+ },
+ {
+  "date": "2026-12-27",
+  "fetched_at": "2026-12-27T05:00:48Z",
+  "petrol_avg_p": 146.9,
+  "diesel_avg_p": 181.2,
+  "petrol_cheapest_p": 144.9,
+  "petrol_cheapest_forecourt": "MFG Forlease Road",
+  "diesel_cheapest_p": 177.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 90.59,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 81.29
+ },
+ {
+  "date": "2026-12-28",
+  "fetched_at": "2026-12-28T05:00:48Z",
+  "petrol_avg_p": 146.9,
+  "diesel_avg_p": 181.2,
+  "petrol_cheapest_p": 144.9,
+  "petrol_cheapest_forecourt": "MFG Forlease Road",
+  "diesel_cheapest_p": 177.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 90.49,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 80.93
+ },
+ {
+  "date": "2026-12-29",
+  "fetched_at": "2026-12-29T05:00:48Z",
+  "petrol_avg_p": 146.9,
+  "diesel_avg_p": 181.0,
+  "petrol_cheapest_p": 144.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 177.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 91.14,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 79.89
+ },
+ {
+  "date": "2026-12-31",
+  "fetched_at": "2026-12-31T09:20:42Z",
+  "petrol_avg_p": 146.9,
+  "diesel_avg_p": 180.6,
+  "petrol_cheapest_p": 144.9,
+  "petrol_cheapest_forecourt": "Asda Braywick Express Petrol",
+  "diesel_cheapest_p": 177.9,
+  "petrol_source": "https://pumpindex.co.uk/petrol-prices/maidenhead/",
+  "brent_usd_bbl": 88.96,
+  "crude_source": "https://markets.ft.com/data/commodities/brent-crude-oil",
+  "wti_usd_bbl": 76.36
+ }
+]
+/*__FUEL_DATA_END__*/;
+const FIELDS=[['Petrol avg','petrol_avg_p','p/L'],['Petrol cheapest','petrol_cheapest_p','p/L'],['Diesel avg','diesel_avg_p','p/L'],['Diesel cheapest','diesel_cheapest_p','p/L'],['Brent','brent_usd_bbl','USD'],['WTI','wti_usd_bbl','USD']];
+const $=id=>document.getElementById(id);let chartRows=[];const fmt=(n,d=2)=>Number.isFinite(Number(n))?Number(n).toFixed(d):'—';
+const dg=$('digest');if(dg){dg.textContent=dg.textContent.replace(/\/\*__FUEL_DIGEST_(START|END)__\*\//g,'').trim()}
+function parsedRows(s){return s.split(/\r?\n/).filter(x=>x.trim()).map(x=>JSON.parse(x))}
+function dayRows(rows){const by=new Map();rows.forEach(r=>by.set(r.date,r));return [...by.values()].sort((a,b)=>a.date.localeCompare(b.date))}
+function changeText(a,b){if(!Number.isFinite(Number(a))||!Number.isFinite(Number(b)))return '<span class="flat">No previous record</span>';const n=Number(a)-Number(b),cl=n>0?'up':n<0?'down':'flat',sign=n>0?'+':'';return `<span class="${cl}">${sign}${n.toFixed(2)} vs previous record</span>`}
+function renderCards(rows){const latest=rows[rows.length-1]||{},prev=rows[rows.length-2]||{};const specs=[['Latest petrol avg','petrol_avg_p','p/L',null],['Diesel avg','diesel_avg_p','p/L',null],['Cheapest petrol','petrol_cheapest_p','p/L','petrol_cheapest_forecourt'],['Brent crude','brent_usd_bbl','USD/bbl',null]];$('cards').innerHTML=specs.map(([label,key,unit,extra])=>`<article class="card"><div class="label">${label}</div><div class="value">${fmt(latest[key])}<span class="unit"> ${unit}</span></div><div class="detail">${extra?(latest[extra]||'Forecourt unavailable'):changeText(latest[key],prev[key])}</div>${extra?`<div class="change" style="margin-top:7px">${changeText(latest[key],prev[key])}</div>`:''}</article>`).join('');}
+function drawChart(rows){const svg=$('chart'),wrap=$('chartWrap'),W=Math.max(320,wrap.clientWidth),H=Math.max(250,wrap.clientHeight),m={l:52,r:48,t:16,b:35},pw=W-m.l-m.r,ph=H-m.t-m.b;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);const leftKeys=[['petrol_avg_p','#c6f36a'],['petrol_cheapest_p','#66d9c5'],['diesel_avg_p','#ffb36a']],rightKeys=[['brent_usd_bbl','#8ab7ff'],['wti_usd_bbl','#c18aff']];const vals=rows.flatMap(r=>[...leftKeys.map(x=>Number(r[x[0]])).filter(Number.isFinite)]),rv=rows.flatMap(r=>rightKeys.map(x=>Number(r[x[0]])).filter(Number.isFinite));let lo=Math.min(...vals),hi=Math.max(...vals),rlo=Math.min(...rv),rhi=Math.max(...rv);if(!Number.isFinite(lo)){lo=0;hi=1}if(!Number.isFinite(rlo)){rlo=0;rhi=1}if(lo===hi){lo-=1;hi+=1}if(rlo===rhi){rlo-=1;rhi+=1}const pad=(hi-lo)*.12;lo-=pad;hi+=pad;const rpad=(rhi-rlo)*.12;rlo-=rpad;rhi+=rpad;const x=i=>m.l+(rows.length===1?pw/2:i*pw/(rows.length-1)),y=v=>m.t+ph-(v-lo)/(hi-lo)*ph,yr=v=>m.t+ph-(v-rlo)/(rhi-rlo)*ph;let out='';for(let j=0;j<5;j++){let yy=m.t+ph*j/4,lv=hi-(hi-lo)*j/4,rvv=rhi-(rhi-rlo)*j/4;out+=`<line class="gridline" x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}"/><text class="axis" x="${m.l-9}" y="${yy+4}" text-anchor="end">${lv.toFixed(0)}</text><text class="axis" x="${W-m.r+9}" y="${yy+4}">${rvv.toFixed(0)}</text>`}const xTicks=[...new Set([0,Math.floor((rows.length-1)/2),rows.length-1])];xTicks.forEach(i=>{if(rows[i])out+=`<text class="axis" x="${x(i)}" y="${H-7}" text-anchor="${i===0?'start':i===rows.length-1?'end':'middle'}">${rows[i].date}</text>`});const all=[...leftKeys.map(([k,c])=>[k,c,y]),...rightKeys.map(([k,c])=>[k,c,yr])];all.forEach(([key,color,ys])=>{let seg=[];const flush=()=>{if(!seg.length)return;if(seg.length===1)out+=`<circle class="dot" cx="${seg[0][0]}" cy="${seg[0][1]}" r="4.5" fill="${color}"/>`;else out+=`<polyline class="series" stroke="${color}" points="${seg.map(p=>p.join(',')).join(' ')}"/>`;seg=[]};rows.forEach((r,i)=>{const v=Number(r[key]);if(Number.isFinite(v))seg.push([x(i),ys(v)]) ;else flush()});flush()});if(rows.length){const pts=rows.map((r,i)=>`<rect class="hit" data-i="${i}" x="${x(i)-Math.max(10,pw/rows.length/2)}" y="${m.t}" width="${Math.max(20,pw/rows.length)}" height="${ph}" fill="transparent"/>`).join('');out+=`<line id="hoverline" class="hoverline" y1="${m.t}" y2="${m.t+ph}" x1="-10" x2="-10"/>${pts}`}svg.innerHTML=out;svg.onmousemove=e=>{const target=e.target.closest('.hit');if(!target)return;const i=Number(target.dataset.i),r=rows[i],tip=$('tooltip');$('hoverline').setAttribute('x1',x(i));$('hoverline').setAttribute('x2',x(i));tip.innerHTML=`<div class="tipdate">${r.date}</div>`+FIELDS.map(([name,key,unit])=>`<div class="tiprow"><span>${name}</span><b>${fmt(r[key])} ${unit}</b></div>`).join('');tip.style.display='block';const rect=wrap.getBoundingClientRect();tip.style.left=Math.min(rect.width-185,Math.max(8,x(i)+12))+'px';tip.style.top='24px'};svg.onmouseleave=()=>{$('tooltip').style.display='none';if($('hoverline')){$('hoverline').setAttribute('x1',-10);$('hoverline').setAttribute('x2',-10)}}}
+function renderTable(rows){const ordered=[...rows].sort((a,b)=>b.date.localeCompare(a.date)||String(b.fetched_at||'').localeCompare(String(a.fetched_at||'')));$('rowCount').textContent=`${ordered.length} ${ordered.length===1?'record':'records'} · newest first`;$('table').innerHTML=ordered.length?`<div class="table-scroll"><table><thead><tr><th>Date</th><th>Petrol avg</th><th>Petrol cheapest</th><th>Forecourt</th><th>Diesel avg</th><th>Diesel cheapest</th><th>Brent</th><th>WTI</th></tr></thead><tbody>${ordered.map(r=>`<tr><td>${r.date||'—'}</td><td class="num">${fmt(r.petrol_avg_p)}</td><td class="num">${fmt(r.petrol_cheapest_p)}</td><td>${r.petrol_cheapest_forecourt||'—'}</td><td class="num">${fmt(r.diesel_avg_p)}</td><td class="num">${fmt(r.diesel_cheapest_p)}</td><td class="num">${fmt(r.brent_usd_bbl)}</td><td class="num">${fmt(r.wti_usd_bbl)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No records found.</div>'}
+async function start(){let rows,source='Loaded local data';try{const res=await fetch('./data.jsonl');if(!res.ok)throw Error('HTTP '+res.status);rows=parsedRows(await res.text())}catch(e){rows=EMBEDDED;source='Using embedded snapshot'}rows=rows.filter(r=>r&&r.date);const days=dayRows(rows);chartRows=days;$('period').textContent=days.length?`${days[0].date} — ${days[days.length-1].date}`:'No date range';$('status').textContent=source;renderCards(days);drawChart(days);renderTable(days)}start();window.addEventListener('resize',()=>drawChart(chartRows));
+</script></body></html>
